@@ -30,7 +30,7 @@ src/mod_dlm_server/models/prefab_element.py
 src/mod_dlm_server/models/prefab_element_aesthetic_and_customization_options.py
 src/mod_dlm_server/models/prefab_element_bounding_box.py
 src/mod_dlm_server/models/prefab_element_dimensional.py
-src/mod_dlm_server/models/prefab_element_dimensional_width.py
+src/mod_dlm_server/models/prefab_element_dimensional_length.py
 src/mod_dlm_server/models/prefab_element_documentation_and_compliance.py
 src/mod_dlm_server/models/prefab_element_documentation_and_compliance_certifications.py
 src/mod_dlm_server/models/prefab_element_economic_factors.py

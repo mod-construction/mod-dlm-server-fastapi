@@ -12,7 +12,7 @@ info:
     name: MIT
     url: https://github.com/mod-construction/mod-dlm/blob/main/LICENSE
   title: mod-dlm API
-  version: 1.1.0
+  version: 1.1.1
   x-logo:
     url: mod-dlm-logo.png
     backgroundColor: "#FFFFFF"
@@ -85,17 +85,27 @@ components:
       description: Prefab Element
       example:
         boundingBox:
-          depth: 1.4658129805029452
-          width: 0.8008281904610115
-          height: 6.027456183070403
+          max:
+          - ""
+          - ""
+          - ""
         images:
         - https://example.com/images/clt-wall-front.png
         installationAndConnectivity: ""
         dimensional:
-          width:
+          depth:
+            min: 10
+            max: 20
+          thickness:
             min: 10
             max: 20
           length:
+            min: 10
+            max: 20
+          width:
+            min: 10
+            max: 20
+          radius:
             min: 10
             max: 20
           height:
@@ -108,9 +118,9 @@ components:
             forceUnit: kN
             loadDistribution: point
             testStandard: EN 1991-1-1
-          deflectionLimit: 5.962133916683182
+          deflectionLimit: 0.8008281904610115
           seismicResistance: 0.167g < SDS ≤ 0.33g
-          safetyFactor: 1.5637376656633328
+          safetyFactor: 1.6027456183070403
         lifecycleAndMaintenance:
           maintenanceRequirements: Regular cleaning and inspection.
           warranty: 10 years warranty.
@@ -128,6 +138,9 @@ components:
             - regulatoryApprovals
         sustainability: ""
         productCategory:
+          ifcCompatibleElements:
+          - IfcWall
+          - IfcWall
           buildingSystem: Facade
           category: Structural Insulated Panels (SIPs)
         bimModelUrl: https://example.com/models/clt-wall.ifc
@@ -138,15 +151,15 @@ components:
           texture: texture
           modularAdaptability: modularAdaptability
         performance:
-          thermalTransmittance: 0.46042717738695305
+          thermalTransmittance: 0.29316259610058903
           fireResistance:
             reactionToFireClassification: A1
             fireResistanceDuration: 30min
           acousticProperties:
-            spectrumAdaptationTerm: 9.301444243932576
-            weightedSoundReductionIndex: 7.061401241503109
-          airTightness: 0.3616076749251911
-          vaporPermeability: 0.20271230230023218
+            spectrumAdaptationTerm: 5.637376656633329
+            weightedSoundReductionIndex: 5.962133916683182
+          airTightness: 0.23021358869347652
+          vaporPermeability: 0.7061401241503109
         material:
           finishMaterial: Steel
           structuralMaterial: Steel
@@ -335,17 +348,27 @@ components:
       description: An element to create.
       example:
         boundingBox:
-          depth: 1.4658129805029452
-          width: 0.8008281904610115
-          height: 6.027456183070403
+          max:
+          - ""
+          - ""
+          - ""
         images:
         - https://example.com/images/clt-wall-front.png
         installationAndConnectivity: ""
         dimensional:
-          width:
+          depth:
+            min: 10
+            max: 20
+          thickness:
             min: 10
             max: 20
           length:
+            min: 10
+            max: 20
+          width:
+            min: 10
+            max: 20
+          radius:
             min: 10
             max: 20
           height:
@@ -358,9 +381,9 @@ components:
             forceUnit: kN
             loadDistribution: point
             testStandard: EN 1991-1-1
-          deflectionLimit: 5.962133916683182
+          deflectionLimit: 0.8008281904610115
           seismicResistance: 0.167g < SDS ≤ 0.33g
-          safetyFactor: 1.5637376656633328
+          safetyFactor: 1.6027456183070403
         lifecycleAndMaintenance:
           maintenanceRequirements: Regular cleaning and inspection.
           warranty: 10 years warranty.
@@ -378,6 +401,9 @@ components:
             - regulatoryApprovals
         sustainability: ""
         productCategory:
+          ifcCompatibleElements:
+          - IfcWall
+          - IfcWall
           buildingSystem: Facade
           category: Structural Insulated Panels (SIPs)
         bimModelUrl: https://example.com/models/clt-wall.ifc
@@ -388,15 +414,15 @@ components:
           texture: texture
           modularAdaptability: modularAdaptability
         performance:
-          thermalTransmittance: 0.46042717738695305
+          thermalTransmittance: 0.29316259610058903
           fireResistance:
             reactionToFireClassification: A1
             fireResistanceDuration: 30min
           acousticProperties:
-            spectrumAdaptationTerm: 9.301444243932576
-            weightedSoundReductionIndex: 7.061401241503109
-          airTightness: 0.3616076749251911
-          vaporPermeability: 0.20271230230023218
+            spectrumAdaptationTerm: 5.637376656633329
+            weightedSoundReductionIndex: 5.962133916683182
+          airTightness: 0.23021358869347652
+          vaporPermeability: 0.7061401241503109
         material:
           finishMaterial: Steel
           structuralMaterial: Steel
@@ -546,31 +572,32 @@ components:
       - version
       title: PrefabElement_versionMetadata
     PrefabElement_boundingBox:
-      description: "3D bounding dimensions of the prefab element, defining its spatial\
-        \ envelope."
+      description: "3D bounding dimensions of the prefab element, located at the local\
+        \ origin (0,0,0)."
       example:
-        depth: 1.4658129805029452
-        width: 0.8008281904610115
-        height: 6.027456183070403
+        max:
+        - ""
+        - ""
+        - ""
       properties:
-        width:
-          title: width
-          type: number
-        height:
-          title: height
-          type: number
-        depth:
-          title: depth
-          type: number
+        max:
+          description: Maximum corner in millimeters and defined in the local coordianate
+            system
+          items: {}
+          maxItems: 3
+          minItems: 3
+          title: max
+          type: array
       required:
-      - depth
-      - height
-      - width
+      - max
       title: PrefabElement_boundingBox
     PrefabElement_productCategory:
       description: "Product category classification (e.g., Wall Panels, Stairs, Facade\
         \ Elements)."
       example:
+        ifcCompatibleElements:
+        - IfcWall
+        - IfcWall
         buildingSystem: Facade
         category: Structural Insulated Panels (SIPs)
       properties:
@@ -586,9 +613,12 @@ components:
           - Insulated Concrete Panels
           - Prefabricated Balcony
           - Pod
+          - Structural Beam
+          - Structural Column
           - Whole Building System
           - Structural Frame
           - Facade System
+          - Curtain Wall
           - Hollowcore Floor
           - Concrete Lattice Floor
           - Floor Cassettes
@@ -614,9 +644,40 @@ components:
           - Plants
           - Roofs
           - Stairs
+          - Structure
           example: Facade
           title: buildingSystem
           type: string
+        ifcCompatibleElements:
+          items:
+            description: Enumeration of IFC Building Element types based on IFC 4.3.
+            enum:
+            - IfcBeam
+            - IfcChimney
+            - IfcColumn
+            - IfcCovering
+            - IfcCurtainWall
+            - IfcDoor
+            - IfcFooting
+            - IfcMember
+            - IfcPile
+            - IfcPlate
+            - IfcRailing
+            - IfcRamp
+            - IfcRampFlight
+            - IfcRoof
+            - IfcShadingDevice
+            - IfcSlab
+            - IfcStair
+            - IfcStairFlight
+            - IfcWall
+            - IfcWallStandardCase
+            - IfcWindow
+            - IfcBuildingElementProxy
+            example: IfcWall
+            type: string
+          title: ifcCompatibleElements
+          type: array
       required:
       - buildingSystem
       - category
@@ -653,42 +714,64 @@ components:
       - finishMaterial
       - structuralMaterial
       title: PrefabElement_material
-    PrefabElement_dimensional_width:
+    PrefabElement_dimensional_length:
       description: A range of dimensions in millimeters
       example:
         min: 10
         max: 20
       properties:
         min:
+          exclusiveMinimum: true
+          minimum: 0
           type: number
         max:
+          exclusiveMinimum: true
+          minimum: 0
           type: number
       required:
       - max
       - min
-      title: PrefabElement_dimensional_width
+      title: PrefabElement_dimensional_length
     PrefabElement_dimensional:
       description: Dimensional characteristics of the prefab element.
       example:
-        width:
+        depth:
+          min: 10
+          max: 20
+        thickness:
           min: 10
           max: 20
         length:
+          min: 10
+          max: 20
+        width:
+          min: 10
+          max: 20
+        radius:
           min: 10
           max: 20
         height:
           min: 10
           max: 20
       properties:
-        width:
-          $ref: "#/components/schemas/PrefabElement_dimensional_width"
-        height:
-          $ref: "#/components/schemas/PrefabElement_dimensional_width"
         length:
-          $ref: "#/components/schemas/PrefabElement_dimensional_width"
+          $ref: "#/components/schemas/PrefabElement_dimensional_length"
+        width:
+          $ref: "#/components/schemas/PrefabElement_dimensional_length"
+        height:
+          $ref: "#/components/schemas/PrefabElement_dimensional_length"
+        depth:
+          $ref: "#/components/schemas/PrefabElement_dimensional_length"
+        thickness:
+          $ref: "#/components/schemas/PrefabElement_dimensional_length"
+        radius:
+          $ref: "#/components/schemas/PrefabElement_dimensional_length"
       required:
+      - depth
       - height
       - length
+      - radius
+      - thickness
       - width
       title: PrefabElement_dimensional
     PrefabElement_structuralProperties_loadBearingCapacity:
@@ -703,6 +786,8 @@ components:
         maximumLoad:
           description: "The maximum load the element can bear, expressed as a positive\
             \ number (e.g., 5.0)"
+          exclusiveMinimum: true
+          minimum: 0
           type: number
         forceUnit:
           description: "Unit of force measurement, e.g., 'kN' for kilonewtons or 'N'\
@@ -786,9 +871,9 @@ components:
           forceUnit: kN
           loadDistribution: point
           testStandard: EN 1991-1-1
-        deflectionLimit: 5.962133916683182
+        deflectionLimit: 0.8008281904610115
         seismicResistance: 0.167g < SDS ≤ 0.33g
-        safetyFactor: 1.5637376656633328
+        safetyFactor: 1.6027456183070403
       properties:
         loadBearingCapacity:
           $ref: "#/components/schemas/PrefabElement_structuralProperties_loadBearingCapacity"
@@ -842,8 +927,8 @@ components:
       title: PrefabElement_performance_fireResistance
     PrefabElement_performance_acousticProperties:
       example:
-        spectrumAdaptationTerm: 9.301444243932576
-        weightedSoundReductionIndex: 7.061401241503109
+        spectrumAdaptationTerm: 5.637376656633329
+        weightedSoundReductionIndex: 5.962133916683182
       properties:
         weightedSoundReductionIndex:
           description: Rw value in dB (ISO 717-1)
@@ -860,15 +945,15 @@ components:
       description: "Optional performance metrics related to strength, insulation,\
         \ or soundproofing."
       example:
-        thermalTransmittance: 0.46042717738695305
+        thermalTransmittance: 0.29316259610058903
         fireResistance:
           reactionToFireClassification: A1
           fireResistanceDuration: 30min
         acousticProperties:
-          spectrumAdaptationTerm: 9.301444243932576
-          weightedSoundReductionIndex: 7.061401241503109
-        airTightness: 0.3616076749251911
-        vaporPermeability: 0.20271230230023218
+          spectrumAdaptationTerm: 5.637376656633329
+          weightedSoundReductionIndex: 5.962133916683182
+        airTightness: 0.23021358869347652
+        vaporPermeability: 0.7061401241503109
       properties:
         fireResistance:
           $ref: "#/components/schemas/PrefabElement_performance_fireResistance"

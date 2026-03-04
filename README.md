@@ -22,14 +22,14 @@ You can always find the most up-to-date API documentation here: [mod-dlm API Doc
 
 The server is generated automatically using the  [OpenAPI Generator](https://openapi-generator.tech).
 
-- API version: 1.1.0
-- Build date: 2025-06-04T08:15:21.458468935Z[Etc/UTC]
-- Generator version: 7.14.0-SNAPSHOT
+- API version: 1.1.1
+- Build date: 2026-03-04T15:05:11.227592151Z[Etc/UTC]
+- Generator version: 7.21.0-SNAPSHOT
 - Build package: org.openapitools.codegen.languages.PythonFastAPIServerCodegen
 
 ## Requirements.
 
-Python >= 3.7
+Python >= 3.10
 
 ## Installation & Usage
 
